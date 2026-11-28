@@ -1,5 +1,16 @@
 # Release Notes
 
+## 15.2.3 — 2026-11-28
+
+### Changed
+
+- Update `@eliware/common` to 15.2.0 and refresh locked dependency versions.
+- Set the package version to 15.2.3.
+
+### Fixed
+
+- Serialize application listener ports as JSON numbers in Ansible inventory output.
+
 ## 15.2.2 — 2026-11-27
 
 ### Added

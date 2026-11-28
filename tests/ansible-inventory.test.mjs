@@ -33,6 +33,36 @@ test("prints a complete JSON inventory for list requests", () => {
   expect(error).not.toHaveBeenCalled();
 });
 
+test("serializes application bind ports parsed as BigInt", () => {
+  const write = jest.fn();
+  const result = runAnsibleInventory(["inventory", "--list"], {
+    write,
+    error: jest.fn(),
+    validate: jest.fn(() => ({
+      exitCode: 0,
+      records: [
+        {
+          data: {
+            kind: "physical-machine",
+            name: "nas",
+            applications: [
+              {
+                name: "nodejs",
+                binds: [{ ip: "0.0.0.0", port: 8080n, proto: "tcp", description: "http" }],
+              },
+            ],
+          },
+        },
+      ],
+    })),
+  });
+
+  expect(result).toBe(0);
+  expect(
+    JSON.parse(write.mock.calls[0][0])._meta.hostvars.nas.netdoc_applications[0].binds[0],
+  ).toEqual({ ip: "0.0.0.0", port: 8080, proto: "tcp", description: "http" });
+});
+
 test("prints known host variables and an empty object for an unknown host", () => {
   const write = jest.fn();
   const options = {

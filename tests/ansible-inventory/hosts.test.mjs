@@ -14,7 +14,7 @@ test("selects machine hosts and maps allowed variables", () => {
         applications: [
           {
             name: "nodejs",
-            binds: [{ ip: "127.0.0.1", port: 8080, proto: "tcp", description: "http" }],
+            binds: [{ ip: "127.0.0.1", port: 8080n, proto: "tcp", description: "http" }],
             settings: { token: "private" },
           },
         ],
