@@ -35,7 +35,7 @@ Print the installed package version:
 netdoc --version
 ```
 
-The npm package may not have the newest source version. An approved release publishes a version before npm can install it.
+The npm package may not include the newest source version.
 
 ### Install in an inventory project
 
@@ -602,11 +602,9 @@ Read the file, YAML path, and correction hint. Use a supported `kind` and schema
 
 Find the earlier record named in the error. Give the object or interface a new ID. For an address error, use an available address on that segment.
 
-## Package and release limits
+## Package contents
 
 The npm package contains the command, source modules, user guide, and schemas. It does not contain tests or repository workflows.
-
-Use the package version that npm publishes. Source code can contain a newer version before a release. A tag alone does not authorize a release. Follow Eliware Operations for release approval.
 
 ## More information
 

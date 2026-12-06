@@ -6,6 +6,7 @@
 
 - Update @eliware/common and @eliware/test to 17.0.0.
 - Set the package version to 17.0.0.
+- Remove outdated release approval guidance and the generic Operations section.
 
 ## 15.2.3 — 2026-11-28
 

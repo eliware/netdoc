@@ -32,8 +32,6 @@ Keep credentials, secrets, and private data out of Git.
 ## Changes
 
 Update docs/ when user-visible behavior changes.
-Use .github/workflows/npm.yaml for package publication.
-Follow the approved release process before publication.
 
 ## Application
 

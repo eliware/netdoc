@@ -38,7 +38,7 @@ Install the public package with npm:
 npm install --global @eliware/netdoc
 ```
 
-The package provides the `netdoc` command and includes its source, schemas, and user documentation. Approved releases publish package versions to npm.
+The package provides the `netdoc` command and includes its source, schemas, and user documentation. npm distributes package versions from this repository.
 
 ## Usage
 
