@@ -1,7 +1,7 @@
 import { expect, test } from "@jest/globals";
 import buildAnsibleGroups from "../../src/ansible-inventory/groups.mjs";
 
-test("builds normalized groups from machine types, systems, and roles", () => {
+test("builds normalized groups from machine types, systems, roles, and applications", () => {
   expect(
     buildAnsibleGroups([
       {
@@ -30,6 +30,7 @@ test("builds normalized groups from machine types, systems, and roles", () => {
           operatingSystem: { name: "Alpine Linux" },
         },
       },
+      { hostname: "switch", machine: { kind: "network-device" } },
     ]),
   ).toEqual({
     netdoc_physical_machine: { hosts: ["NAS", "nas backup"] },
@@ -40,6 +41,7 @@ test("builds normalized groups from machine types, systems, and roles", () => {
     netdoc_application_node_js: { hosts: ["nas backup"] },
     netdoc_virtual_machine: { hosts: ["worker-1"] },
     netdoc_os_alpine_linux: { hosts: ["worker-1"] },
+    netdoc_network_device: { hosts: ["switch"] },
   });
 });
 
@@ -50,21 +52,6 @@ test("rejects distinct roles that normalize to the same group", () => {
       { hostname: "two", machine: { kind: "physical-machine", roles: ["web app"] } },
     ]),
   ).toThrow('Distinct values produce the same Ansible group name "netdoc_role_web_app".');
-});
-
-test("rejects distinct operating systems that normalize to the same group", () => {
-  expect(() =>
-    buildAnsibleGroups([
-      {
-        hostname: "one",
-        machine: { kind: "physical-machine", operatingSystem: { name: "Debian GNU/Linux" } },
-      },
-      {
-        hostname: "two",
-        machine: { kind: "physical-machine", operatingSystem: { name: "debian-gnu-linux" } },
-      },
-    ]),
-  ).toThrow('Distinct values produce the same Ansible group name "netdoc_os_debian_gnu_linux".');
 });
 
 test("replaces non-ASCII letters with underscores during normalization", () => {

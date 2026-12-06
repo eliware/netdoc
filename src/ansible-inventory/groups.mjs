@@ -1,8 +1,9 @@
+import buildOperatingSystemGroups from "./operating-system-groups.mjs";
+
 export default function buildAnsibleGroups(hosts) {
   const groups = new Map();
   for (const { machine, hostname } of hosts) {
     addGroup(groups, `netdoc_${machine.kind.replaceAll("-", "_")}`, machine.kind, hostname);
-    addOperatingSystemGroup(groups, machine.operatingSystem, hostname);
     for (const role of machine.roles ?? [])
       addGroup(groups, `netdoc_role_${normalizeGroupValue(role)}`, role, hostname);
     for (const application of machine.applications ?? [])
@@ -13,16 +14,10 @@ export default function buildAnsibleGroups(hosts) {
         hostname,
       );
   }
-  return Object.fromEntries([...groups].map(([name, group]) => [name, { hosts: group.hosts }]));
-}
-
-function addOperatingSystemGroup(groups, operatingSystem, hostname) {
-  if (operatingSystem === undefined) return;
-  const version = operatingSystem.version;
-  const groupName = `netdoc_os_${normalizeGroupValue(operatingSystem.name)}${
-    version === undefined ? "" : `_${normalizeGroupValue(version)}`
-  }`;
-  addGroup(groups, groupName, JSON.stringify([operatingSystem.name, version ?? null]), hostname);
+  return {
+    ...Object.fromEntries([...groups].map(([name, group]) => [name, { hosts: group.hosts }])),
+    ...buildOperatingSystemGroups(hosts),
+  };
 }
 
 function addGroup(groups, name, identity, hostname) {

@@ -1,3 +1,5 @@
+import buildAnsibleHostVariables from "./host-variables.mjs";
+
 export default function buildAnsibleHosts(records) {
   const machines = records
     .map(({ data }) => data)
@@ -22,38 +24,8 @@ export default function buildAnsibleHosts(records) {
 
   const hostvars = Object.create(null);
   for (const { machine, hostname, uniqueName } of hosts)
-    hostvars[hostname] = hostVariables(machine, uniqueName);
+    hostvars[hostname] = buildAnsibleHostVariables(machine, uniqueName);
   return { hosts, hostvars };
-}
-
-function hostVariables(machine, uniqueName) {
-  const variables = {
-    netdoc_name: machine.name,
-    netdoc_kind: machine.kind,
-  };
-  if (uniqueName) variables.ansible_host = machine.name;
-  if (machine.username !== undefined) variables.ansible_user = machine.username;
-  if (machine.id !== undefined) variables.netdoc_id = String(machine.id);
-  if (machine.roles !== undefined) variables.netdoc_roles = machine.roles;
-  if (machine.applications !== undefined)
-    variables.netdoc_applications = machine.applications.map(({ name, binds }) => ({
-      name,
-      binds: binds.map(({ ip, port, proto, description }) => ({
-        ip,
-        port: Number(port),
-        proto,
-        description,
-      })),
-    }));
-  if (machine.operatingSystem !== undefined) {
-    variables.netdoc_operating_system = {
-      name: machine.operatingSystem.name,
-      ...(machine.operatingSystem.version === undefined
-        ? {}
-        : { version: machine.operatingSystem.version }),
-    };
-  }
-  return variables;
 }
 
 function rejectDuplicateHostnames(hostnames) {
