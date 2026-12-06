@@ -27,3 +27,23 @@ test("validates address values collected across network settings", () => {
   ]);
   expect(validateNetworkValues([{ file: "empty.yaml", data: {} }])).toEqual([]);
 });
+
+test("reports load balancer address pools with reversed endpoints", () => {
+  const diagnostics = validateNetworkValues([
+    {
+      file: "router.yaml",
+      data: {
+        networking: {
+          loadBalancing: { addressPools: [{ start: "192.0.2.20", end: "192.0.2.10" }] },
+        },
+      },
+    },
+  ]);
+
+  expect(diagnostics.map(({ pointer, message }) => ({ pointer, message }))).toEqual([
+    {
+      pointer: "/networking/loadBalancing/addressPools/0/start",
+      message: "Address pool range start must not exceed its end.",
+    },
+  ]);
+});

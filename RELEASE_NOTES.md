@@ -8,6 +8,10 @@
 - Set the package version to 17.0.0.
 - Remove outdated release approval guidance and the generic Operations section.
 
+### Fixed
+
+- Reject address pool ranges with a start address later than the end or with mixed IP versions.
+
 ## 15.2.3 — 2026-11-28
 
 ### Changed

@@ -546,6 +546,8 @@ addresses:
 | `listeners`       | Layer 4 address, protocol, and `port` details.                                              |
 | `dhcp`            | Network, address range, gateway, and reservations.                                          |
 
+For a load-balancer pool range, use host addresses from the same IP version. Set `start` to an address that is less than or equal to `end`.
+
 Set the BGP router ID to an IPv4 address without a prefix. Set peer addresses to IPv4 or IPv6 addresses without prefixes.
 Set the local and remote AS numbers.
 Use IDs for peers that have inventory records.

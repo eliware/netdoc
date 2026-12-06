@@ -8,6 +8,7 @@ const codes = [
   [/^Invalid network prefix /, "NETDOC_NETWORK_PREFIX_INVALID"],
   [/^Gateway /, "NETDOC_GATEWAY_INVALID"],
   [/^Invalid IP address or network /, "NETDOC_ADDRESS_INVALID"],
+  [/^Address pool range /, "NETDOC_ADDRESS_POOL_RANGE_INVALID"],
   [/^MAC address .* is in use at /, "NETDOC_MAC_ADDRESS_DUPLICATE"],
   [/^Address .* is in use at /, "NETDOC_ADDRESS_CONFLICT"],
   [/^An interface cannot connect to itself\./, "NETDOC_CONNECTION_SELF"],
