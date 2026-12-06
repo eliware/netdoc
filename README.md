@@ -15,7 +15,6 @@ Git-versioned inventory for network infrastructure and systems, with YAML schema
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Exit codes](#exit-codes)
 - [Support](#support)
@@ -24,13 +23,12 @@ Git-versioned inventory for network infrastructure and systems, with YAML schema
 
 ## Features
 
-NetDoc checks YAML inventory against schemas and cross-record rules. It reports recorded dates, prints Mermaid topology, generates Snowflake IDs, and exports machine inventory for Ansible.
+NetDoc checks YAML inventory against schemas and cross-record rules. It reports recorded dates, prints Mermaid topology, generates Snowflake IDs, and exports machine inventory for Ansible. NetDoc reads inventory and prints results. It does not modify inventory, connect to devices, or check live network state.
 
 ## Requirements
 
-- Node.js 26 or later.
-- npm for package installation and repository checks.
-- Ansible for playbook use of exported inventory.
+Use Node.js 26 or later.
+Install Ansible to use exported inventory in playbooks.
 
 ## Setup
 
@@ -48,7 +46,7 @@ Run `netdoc --help` to view command syntax. Read the [CLI guide](docs/cli-guide.
 
 ## Development
 
-Read [AGENTS.md](AGENTS.md), the [documentation index](docs/README.md), and the [specification index](specs/README.md) before making changes.
+Read [AGENTS.md](AGENTS.md) before making changes. See the [documentation index](docs/README.md) and the [specifications index](specs/README.md) for project guidance and requirements.
 
 ## Testing
 
@@ -65,10 +63,6 @@ Keep credentials, keys, secrets, and private data out of inventory files and Git
 ## Configuration
 
 NetDoc has no environment configuration. Pass an inventory file or directory path to commands that read inventory.
-
-## Operations
-
-NetDoc reads inventory and prints results. It does not change inventory files, connect to devices, or test live network state.
 
 ## Commands
 
