@@ -1,16 +1,18 @@
 # Release Notes
 
-## 17.0.0 — 2026-12-05
+## 17.0.0 — 2026-12-06
 
 ### Changed
 
-- Update @eliware/common and @eliware/test to 17.0.0.
-- Set the package version to 17.0.0.
-- Remove outdated release approval guidance and the generic Operations section.
+- Upgrade `@eliware/common` and `@eliware/test` to 17.0.0.
+- Set the package version to 17.0.0 and update repository directives to 17.0.
+- Refactor Ansible host selection and operating-system grouping into focused modules.
+- Remove generic Operations and release approval instructions from user documentation.
+- Add examples for CIDR and inclusive address pool ranges.
 
 ### Fixed
 
-- Reject address pool ranges with a start address later than the end or with mixed IP versions.
+- Reject load-balancer address ranges with reversed endpoints or different IP versions.
 
 ## 15.2.3 — 2026-11-28
 
