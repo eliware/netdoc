@@ -546,7 +546,18 @@ addresses:
 | `listeners`       | Layer 4 address, protocol, and `port` details.                                              |
 | `dhcp`            | Network, address range, gateway, and reservations.                                          |
 
-For a load-balancer pool range, use host addresses from the same IP version. Set `start` to an address that is less than or equal to `end`.
+#### Load-balancer address pools
+
+Use `cidr` to define a pool by network. Use `start` and `end` to define an inclusive range of host addresses. Use the same IP version for both endpoints. Set `start` to an address less than or equal to `end`.
+
+```yaml
+networking:
+  loadBalancing:
+    addressPools:
+      - cidr: 192.0.2.0/24
+      - start: 192.0.2.10
+        end: 192.0.2.20
+```
 
 Set the BGP router ID to an IPv4 address without a prefix. Set peer addresses to IPv4 or IPv6 addresses without prefixes.
 Set the local and remote AS numbers.
