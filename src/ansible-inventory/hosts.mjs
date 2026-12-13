@@ -1,4 +1,5 @@
 import buildAnsibleHostVariables from "./host-variables.mjs";
+import inventoryError from "./errors.mjs";
 
 export default function buildAnsibleHosts(records) {
   const machines = records
@@ -37,10 +38,4 @@ function rejectDuplicateHostnames(hostnames) {
       throw inventoryError(`Generated inventory hostname "${hostname}" is not unique.`);
     seen.add(key);
   }
-}
-
-function inventoryError(message) {
-  const error = new Error(message);
-  error.code = "NETDOC_ANSIBLE_INVENTORY_DATA";
-  return error;
 }
