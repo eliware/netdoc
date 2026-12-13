@@ -4,9 +4,7 @@
 
 ### Changed
 
-- Update `@eliware/common` and `@eliware/test` to 19.0.0.
-- Set the package version to 19.0.0 and repository directives to 19.0.
-- Apply the approved package description and keywords.
+- Describe its CLI features in the package summary and keywords.
 
 ## 17.0.0 — 2026-12-06
 
