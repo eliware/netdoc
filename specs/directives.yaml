@@ -1,4 +1,4 @@
-version: "17.0"
+version: "19.0"
 description: Repository-specific directives for eliware/netdoc.
 directives:
   - id: E-9200.0

@@ -1,5 +1,13 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-12
+
+### Changed
+
+- Update `@eliware/common` and `@eliware/test` to 19.0.0.
+- Set the package version to 19.0.0 and repository directives to 19.0.
+- Apply the approved package description and keywords.
+
 ## 17.0.0 — 2026-12-06
 
 ### Changed
