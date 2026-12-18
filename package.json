@@ -1,6 +1,6 @@
 {
   "name": "@eliware/netdoc",
-  "version": "19.0.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "CLI for validating YAML infrastructure inventory, reporting freshness, drawing topologies, and exporting Ansible inventory.",
   "keywords": [
@@ -43,13 +43,13 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^19.0.0",
+    "@eliware/common": "^20.1.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@eliware/test": "^19.0.0"
+    "@eliware/test": "^20.1.0"
   },
   "jest": {
     "testEnvironment": "node",
