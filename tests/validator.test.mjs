@@ -74,6 +74,46 @@ test("reports YAML parse errors", () => {
   expect(error).toHaveBeenCalledWith(expect.stringContaining("YAML parse error:"));
 });
 
+test("reports malformed records without passing or throwing", () => {
+  const fileSystem = createInventory({
+    "kind.yaml": "kind: toString\n",
+    "prototype.yaml": "kind: __proto__\n",
+    "interfaces.yaml": validRecord + "interfaces: [null]\n",
+    "cycle.yaml": validRecord + "notes: &cycle [*cycle]\n",
+  });
+  const error = jest.fn();
+  expect(validateTarget(root, { error, fileSystem })).toBe(1);
+  expect(error).toHaveBeenCalledWith(expect.stringContaining("unsupported object type"));
+  expect(error).toHaveBeenCalledWith(expect.stringContaining("must not create cycles"));
+});
+
+test("rejects float IDs and malformed network prefixes", () => {
+  const fileSystem = createInventory({
+    "one.yaml": validRecord + "id: 1.0\n",
+    "two.yaml": validRecord + "id: 1.0\n",
+    "segment.yaml":
+      'version: "11.0"\nkind: network-segment\nname: example\nlastReviewed: "2026-10-24"\nid: 2\nmedium: ethernet\nvlan: untagged\nipNetworks:\n  - cidr: 192.0.2.0/0x18\n',
+  });
+  const error = jest.fn();
+  expect(validateTarget(root, { error, fileSystem })).toBe(1);
+  expect(error).toHaveBeenCalledWith(expect.stringContaining("ID must be a YAML integer"));
+  expect(error).toHaveBeenCalledWith(expect.stringContaining("Invalid network prefix"));
+});
+
+test("validates access-point references with full 64-bit IDs", () => {
+  const fileSystem = createInventory({
+    "client.yaml":
+      'version: "11.0"\nkind: physical-machine\nname: client\nlastReviewed: "2026-10-24"\nroles: [workstation]\ninterfaces:\n  - name: wifi\n    type: wireless\n    wireless:\n      role: client\n      profiles:\n        - wirelessNetworkId: 2\n          accessPointId: 9223372036854775807\n',
+    "ap.yaml":
+      'version: "11.0"\nkind: network-device\nid: 9223372036854775807\nname: access point\nlastReviewed: "2026-10-24"\nroles: [wireless-access-point]\nimplementation: physical\n',
+    "network.yaml":
+      'version: "11.0"\nkind: wireless-network\nid: 2\nname: example\nlastReviewed: "2026-10-24"\nssid: example\n',
+  });
+  const error = jest.fn();
+  expect(validateTarget(root, { error, write: jest.fn(), fileSystem })).toBe(0);
+  expect(error).not.toHaveBeenCalled();
+});
+
 test("reports unsupported object types and schema violations", () => {
   const fileSystem = createInventory({
     "kind.yaml": "name: unknown\n",

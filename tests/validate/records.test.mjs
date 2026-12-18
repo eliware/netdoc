@@ -32,3 +32,13 @@ test("converts schema issues into record diagnostics", () => {
     ["", "Correct the value at '/'."],
   ]);
 });
+
+test("rejects inherited names and non-string kinds", () => {
+  const records = ["toString", "constructor", "__proto__", { toString: null }].map((kind) => ({
+    file: "invalid.yaml",
+    data: { kind },
+  }));
+  const result = validateRecords(records, {});
+  expect(result.validRecords).toEqual([]);
+  expect(result.diagnostics).toHaveLength(4);
+});

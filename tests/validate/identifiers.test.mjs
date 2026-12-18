@@ -40,3 +40,14 @@ test("reports out-of-range BIGINT IDs and skips absent or non-integer IDs", () =
   expect(diagnostics).toHaveLength(2);
   expect(diagnostics[0].message).toContain("outside the positive signed 64-bit range");
 });
+
+test("rejects numeric IDs from YAML floats and tolerates invalid interface shapes", () => {
+  const diagnostics = validateIdentifiers([
+    { file: "one.yaml", data: { id: 1, interfaces: [null, { id: 2 }] } },
+    { file: "two.yaml", data: { interfaces: {} } },
+  ]);
+  expect(diagnostics.map(({ pointer, message }) => [pointer, message])).toEqual([
+    ["/id", "The ID must be a YAML integer."],
+    ["/interfaces/1/id", "The ID must be a YAML integer."],
+  ]);
+});

@@ -10,8 +10,9 @@ export default function validateIdentifiers(records) {
     if (objectId !== undefined) {
       addIdentifier(objectId, record, "/id", previousIds, diagnostics);
     }
-    (record.data.interfaces ?? []).forEach((networkInterface, index) => {
-      if (networkInterface.id !== undefined) {
+    const interfaces = Array.isArray(record.data.interfaces) ? record.data.interfaces : [];
+    interfaces.forEach((networkInterface, index) => {
+      if (networkInterface?.id !== undefined) {
         addIdentifier(
           networkInterface.id,
           record,
@@ -26,6 +27,18 @@ export default function validateIdentifiers(records) {
 }
 
 function addIdentifier(id, record, pointer, previousIds, diagnostics) {
+  if (typeof id === "number") {
+    diagnostics.push(
+      createDiagnostic(
+        record.file,
+        pointer,
+        id,
+        "The ID must be a YAML integer.",
+        "Write the ID as an integer without a decimal point.",
+      ),
+    );
+    return;
+  }
   if (typeof id !== "bigint") return;
   const location = { file: record.file, pointer, objectId: id };
   if (id < 1n || id > maximumId) {

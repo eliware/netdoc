@@ -101,7 +101,7 @@ Use JSON when a client must read validation results:
 netdoc validate inventory/ --format json
 ```
 
-The command prints one JSON document to standard output. It includes `status`, file and error counts, and a `diagnostics` array. Each diagnostic includes a stable code, file path, YAML path, and message. A diagnostic can also include a correction hint. The command does not include inventory content or secrets.
+The command prints one JSON document to standard output. It includes `status`, file and error counts, and a `diagnostics` array. Each diagnostic includes a stable code, file path, YAML path, and message. A diagnostic can also include a correction hint. Diagnostic messages can include field values. Check the output before sharing it.
 
 The `status` value is `passed` when validation succeeds. It is `failed` when inventory data has errors.
 It is `error` when NetDoc cannot run the command, such as when the input path is missing.

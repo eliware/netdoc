@@ -5,7 +5,9 @@ export default function validateRecords(records, validators) {
   const diagnostics = [];
   const validRecords = [];
   for (const record of records) {
-    const validate = validators[record.data.kind];
+    const kind = record.data.kind;
+    const validate =
+      typeof kind === "string" && Object.hasOwn(validators, kind) ? validators[kind] : undefined;
     if (!validate) {
       diagnostics.push(
         createDiagnostic(

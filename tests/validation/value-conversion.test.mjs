@@ -18,6 +18,9 @@ test("converts nested BigInts and preserves other values", () => {
   expect(convertBigIntsForValidation({ wirelessNetworkId: 9007199254740993n })).toEqual({
     wirelessNetworkId: 1,
   });
+  expect(convertBigIntsForValidation({ accessPointId: 9007199254740993n })).toEqual({
+    accessPointId: 1,
+  });
   expect(convertBigIntsForValidation({ controllerId: 9007199254740993n })).toEqual({
     controllerId: 1,
   });

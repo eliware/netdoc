@@ -1,4 +1,5 @@
 const identifierKeys = new Set([
+  "accessPointId",
   "id",
   "residentOn",
   "segmentId",
