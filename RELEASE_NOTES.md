@@ -2,6 +2,11 @@
 
 ## 20.1.0 — 2026-12-18
 
+### Fixed
+
+- Remove the NAS deployment target so only the development target receives push events.
+- Scope the test harness overrides for `glob` and `minimatch`.
+
 ### Changed
 
 - Update `@eliware/common` and `@eliware/test` to 20.1.0.
