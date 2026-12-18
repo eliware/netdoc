@@ -1,6 +1,6 @@
 import edgeLine from "./edge-line.mjs";
-import segmentLabel from "./segment-label.mjs";
-import wirelessProfileSegments from "./wireless/profiles.mjs";
+import buildConnectionEdges from "./interface/connections.mjs";
+import buildSegmentEdges from "./interface/segments.mjs";
 
 export default function buildInterfaceEdges(context) {
   const edges = [];
@@ -9,41 +9,9 @@ export default function buildInterfaceEdges(context) {
       const interfaceNodeId = `interface_${recordIndex}_${interfaceIndex}`;
       const objectNodeId = context.objectNodeByRecord.get(record);
       edges.push(edgeLine(objectNodeId, interfaceNodeId, "interface", "-.->"));
-      for (const segmentId of segmentIds(networkInterface, context)) {
-        const segmentNodeId = context.objectNodeById.get(segmentId);
-        if (segmentNodeId)
-          edges.push(
-            edgeLine(
-              interfaceNodeId,
-              segmentNodeId,
-              segmentLabel(networkInterface, segmentId, context),
-            ),
-          );
-      }
-      const peerId = networkInterface.connectsTo;
-      if (peerId === undefined) continue;
-      const peer = context.interfaceById.get(peerId);
-      if (!peer) continue;
-      const key = [interfaceNodeId, peer.nodeId].sort().join(":");
-      if (context.connectionKeys.has(key)) continue;
-      context.connectionKeys.add(key);
-      edges.push(
-        edgeLine(
-          interfaceNodeId,
-          peer.nodeId,
-          `${networkInterface.name} ↔ ${peer.networkInterface.name}`,
-          "---",
-        ),
-      );
+      edges.push(...buildSegmentEdges(interfaceNodeId, networkInterface, context));
+      edges.push(...buildConnectionEdges(interfaceNodeId, networkInterface, context));
     }
   }
   return edges;
-}
-
-function segmentIds(networkInterface, context) {
-  return new Set([
-    networkInterface.segmentId,
-    ...(networkInterface.wireless?.broadcasts ?? []).map(({ segmentId }) => segmentId),
-    ...wirelessProfileSegments(networkInterface, context),
-  ]);
 }
