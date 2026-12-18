@@ -2,14 +2,17 @@
 
 ## 20.1.0 — 2026-12-18
 
-### Fixed
-
-- Remove the NAS deployment target so only the development target receives push events.
-- Scope the test harness overrides for `glob` and `minimatch`.
-
 ### Changed
 
 - Update `@eliware/common` and `@eliware/test` to 20.1.0.
+- Remove the NAS deployment target. Push events run only the development deployment.
+
+### Fixed
+
+- Reject invalid CIDR prefixes and IDs written as floating-point values.
+- Reject unsupported object kinds and malformed interfaces without crashing validation.
+- Reject cyclic YAML aliases and omit source lines from YAML parse errors.
+- Validate access-point references across the full signed 64-bit ID range.
 
 ## 19.0.0 — 2026-12-12
 

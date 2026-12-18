@@ -91,7 +91,7 @@ Check every YAML file in a directory and its subdirectories:
 netdoc validate inventory/
 ```
 
-The directory must contain at least one YAML file. NetDoc checks each file as one YAML document. It rejects duplicate keys and files with multiple YAML documents.
+The directory must contain at least one YAML file. NetDoc checks each file as one YAML document. It rejects duplicate keys, cyclic aliases, and multiple documents.
 
 ### Print validation results as JSON
 
@@ -369,7 +369,7 @@ Use `storage.mounts` for mounted file systems. Use `storage.shares` for SMB or N
 
 ### IDs and references
 
-Use positive signed 64-bit integers for IDs. Write each ID as a YAML integer, without quotes. Add an object ID only when a different record refers to it. A network segment needs an ID because interfaces refer to it.
+Use positive signed 64-bit integers for IDs. Write each ID as a YAML integer without quotes or a decimal point. Add an object ID only when a different record refers to it. A network segment needs an ID because interfaces refer to it.
 
 Use an object's ID for fields such as `residentOn`, `segmentId`, `peerId`, `controllerId`, `nodeId`, `underlaySegmentId`, and `overlaySegmentIds`.
 Use `wirelessNetworkId` to reference an SSID record. Use `deviceId` to reference a load-balancer target.
@@ -404,6 +404,8 @@ Read the [OVHcloud vRack jumbo-frame guide](https://docs.ovhcloud.com/en/guides/
 Use `ethernet`, `wireless`, `virtual-ethernet`, `tunnel`, `loopback`, `bridge`, `vlan`, or `other` for the interface type.
 Set an address assignment to `static`, `dhcp`, `dhcp-reservation`, or `virtual`.
 Set `cidr` for `static`, `dhcp-reservation`, and `virtual` assignments.
+
+Use a decimal prefix length when you include a prefix, such as `/24` or `/64`.
 You can omit `cidr` for a `dhcp` assignment when no stable address is known.
 NetDoc permits the same virtual address range on multiple interfaces. It reports overlap between virtual and non-virtual assignments.
 
@@ -571,7 +573,7 @@ Set each NAT rule to `source` or `destination`. Use an IP address for source and
 
 NetDoc checks each input set in this order:
 
-1. Parse one YAML document and reject duplicate keys.
+1. Parse one YAML document and reject duplicate keys and cyclic aliases.
 2. Check the object type and its schema fields.
 3. Check positive signed 64-bit IDs and global ID uniqueness.
 4. Check object, interface, segment, and local interface references.
