@@ -95,4 +95,4 @@ For help, questions, or to chat with the author and community, visit:
 
 ## License
 
-[MIT © Eliware](LICENSE)
+[MIT © eliware](LICENSE)

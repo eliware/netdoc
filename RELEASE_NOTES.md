@@ -1,5 +1,16 @@
 # Release Notes
 
+## 27.0.0 — 2026-12-31
+
+### Changed
+
+- Upgrade `@eliware/common` and `@eliware/test` to 27.0.0 and refresh outdated dependencies.
+- Set the package version to 27.0.0.
+- Use notification-only Knit workflows for pushes and version tags, with no deployment targets.
+- Remove Windows support claims and testing references. Support Enterprise Linux only.
+- Use lowercase `eliware` in reader-facing prose.
+- Verify that the NetDoc CLI remains compatible with the inventory format.
+
 ## 20.1.0 — 2026-12-18
 
 ### Changed
@@ -144,13 +155,13 @@
 
 ### Changed
 
-- Set the package version to 15.0.0 and update the Eliware test and common packages to v15.
+- Set the package version to 15.0.0 and update the eliware test and common packages to v15.
 - Use the Snowflake generator from `@eliware/common`.
 - Group source modules and matching tests by responsibility.
 - Use the canonical npm publishing workflow and fetch full Git history in CI.
 - Load schemas from the published `specs/schema/` folder.
 - Expand the CLI guide and end-user documentation.
-- Align package metadata, repository directives, documentation, and workflows with Eliware conventions.
+- Align package metadata, repository directives, documentation, and workflows with eliware conventions.
 
 ### Fixed
 
@@ -174,7 +185,7 @@
 - Use `@eliware/test` v12 for project checks and package validation.
 - Use v12 of `@eliware/common` and `@eliware/snowflake`.
 - Include `specs/` in the published package.
-- Apply the Eliware repository conventions to project files and workflows.
+- Apply the eliware repository conventions to project files and workflows.
 - Set the Knit deployment path to `/eliware/netdoc` and the timeout to five minutes.
 - Write end-user documentation in direct language.
 - Split validator and schema code into focused modules with matching tests.
