@@ -1,15 +1,18 @@
 # Release Notes
 
-## 27.0.0 — 2026-12-31
+## 27.0.0 — 2027-01-01
 
 ### Changed
 
-- Upgrade `@eliware/common` and `@eliware/test` to 27.0.0 and refresh outdated dependencies.
-- Set the package version to 27.0.0.
-- Use notification-only Knit workflows for pushes and version tags, with no deployment targets.
-- Remove Windows support claims and testing references. Support Enterprise Linux only.
-- Use lowercase `eliware` in reader-facing prose.
-- Verify that the NetDoc CLI remains compatible with the inventory format.
+- Set the package version to 27.0.0 and update `@eliware/common` and `@eliware/test` to 27.0.0.
+- Refresh outdated dependencies and update the project license label to lowercase `eliware`.
+- Support Enterprise Linux only and remove Windows-specific support and test references.
+- Use notification-only Knit workflows for pushes and version tags. Keep no deployment targets.
+- Keep CLI behavior compatible with the existing inventory format.
+
+### Fixed
+
+- Convert embedded IPv4 suffixes into IPv6 groups through a focused helper.
 
 ## 20.1.0 — 2026-12-18
 

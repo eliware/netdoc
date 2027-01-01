@@ -10,6 +10,7 @@ NetDoc supports physical machines, virtual machines, network devices, network se
 
 ## Requirements
 
+- Run NetDoc on Enterprise Linux. NetDoc supports Enterprise Linux only.
 - Use Node.js 26 or later to run NetDoc.
 - Use npm to install the package.
 - Use a terminal with access to the npm registry for installation.
