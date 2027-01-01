@@ -1,8 +1,11 @@
-import expandIpv4EmbeddedIpv6 from "./ip/ipv6-expansion.mjs";
+import ipv4SuffixToIpv6Groups from "./ip/ipv4-suffix.mjs";
 
 export default function ipv6ToBigInt(address) {
   address = address.split("%")[0];
-  address = expandIpv4EmbeddedIpv6(address);
+  if (address.includes(".")) {
+    const lastColon = address.lastIndexOf(":");
+    address = `${address.slice(0, lastColon)}:${ipv4SuffixToIpv6Groups(address.slice(lastColon + 1))}`;
+  }
   const halves = address.split("::");
   const left = halves[0] ? halves[0].split(":") : [];
   const right = halves.length > 1 && halves[1] ? halves[1].split(":") : [];
